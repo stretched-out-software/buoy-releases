@@ -1,3 +1,52 @@
+# v0.76.0
+
+## New Features
+- The network hook allows the lab box named by BUOY_LAB_X64_URL
+- The x64 lab box address comes from BUOY_LAB_X64_URL
+- Add onboarding skill for new developer machine setup
+- Presigned S3 download URLs for branch test builds of release workflows
+
+## Bug Fixes
+- A Function that falls off End Function returns its type's default, not a null String
+- = and <> on String-backed Enum values compile instead of failing IR verification
+- First ByRef access to a lazily initialized property no longer loses the callee's write
+- An Overrides method may not change a parameter between ByVal and ByRef (E428)
+- Passing a Nil receiver's property ByRef raises NilObjectException
+- Graphics.DrawString/DrawPicture honor Translate/Scale/Rotate on Windows
+- Optional Declare thunk keeps byval and signext/zeroext on its inner call
+- FileSystemItem on Windows uses wide CRT calls so non-ANSI paths work
+- A Unicode-named child directory no longer crashes the Windows-hosted compiler
+- An interface ToString satisfied by the Object default dispatches instead of crashing
+- Generic methods on a generic class instantiate for each class instance
+- Generic instance methods keep ByRef, Assigns and default-value parameters
+- FocusIndex in a declarative Control block is applied after the controls are attached
+- Inherited String fields read before Super.Constructor are empty, not null
+- A NULL char* returned by a Declare As String function is the empty String
+- Compound assignment evaluates a call-rooted receiver once
+- Sidecar test follow-ups from #779 and warn when ELF sidecar staging fails
+- Array element assignment re-derives its address after the RHS grows the array
+- Build Windows-host minizip-ng with zlib so deflated .buipkg files load
+- Link Windows buoy.exe/buoy-lsp.exe with a 64 MiB main-thread stack
+- Windows TextField/TextArea/ComboBox Text assignment no longer raises TextChanged
+- Sidecar test registration follow-ups and warn when ELF sidecar staging fails
+- Every ?. in an assignment or call statement guards the rest of the chain
+- MacOS package stages the TLS/OpenSSL archives for both Linux targets
+- SyncLock throw thunk skips a nulled mutex slot
+- Address review notes on the Linux TLS archive staging
+
+## Changes
+- Ignore macOS com.apple.provenance xattr in sign step test
+- Add an agent definition for code reviews
+- The network hook allows the lab box named by BUOY_LAB_X64_URL
+- Internal_feat: the x64 lab box address comes from BUOY_LAB_X64_URL
+- Make the Windows runtime build scripts portable beyond macOS
+- Rebuild Windows buoy_ui.dll with Graphics transform support
+- Pkg reads a deflated (method 8) .buipkg written without minizip
+- Merge main into fix/windows-textfield-set-text-no-event
+
+
+---
+
 # v0.75.1
 
 ## Bug Fixes
