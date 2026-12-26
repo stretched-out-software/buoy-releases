@@ -1,3 +1,62 @@
+# v0.78.0
+
+## New Features
+- Packaging rebuilds the runtime libraries instead of shipping the committed ones
+
+## Bug Fixes
+- Harden Windows drag-and-drop promise temp dir and enumerator (#1215 follow-up)
+- Heap corruption when sockets are constructed off the main thread
+- MessageBox: Esc pressed the first button on macOS (buoy-releases #486)
+- Sweeps delete only idle, individually old promise files (#1235 review)
+- Don't read the socket dirty list unlocked in the constructor
+- Bound path joins in the stale private-dir sweep (#1235 security review)
+- Private promise dir lifecycle + DACL trust check (#1235 review)
+- Linux promise drags: a re-entrant read waits for the running writers
+- Bound the wait of a re-entrant promise read; clear materialising on every exit
+- Windows drag-and-drop promises keep files/image, drop target helper, default drag image
+- A re-entrant read of a Linux promise drag waits for the running writers
+- Promise temp files live in a private dir and are deleted when the shell is done
+- Linux promise drags run writers once, clean temp folders, keep files with promises, end once
+- Linux file-promise drags no longer hang the app
+- Address Fable review of the Linux promise provider
+- An unconvertible real-file path degrades the drag instead of vanishing
+- Review findings (tests for skipped files, attributes/times, CopyTo, MOTW leaf, cached promise files, docs)
+- Test hook frees its wait state on timeout (review feedback)
+- MacOS file-promise drag leak (S1 not real) + DragImage Nil doc
+- Don't let Secure TCPSocket.Close() hang behind a blocked write
+- A drag with a promise plus a folder/link/downloaded file is delivered as the file list so nothing is lost
+- Promise names made only of separators become "file" (review feedback)
+- Wildcard lindex selects the first promise; recheck link/MOTW on the opened handle; malloc'd file stream
+- Sanitise promise file names; bounded test-hook wait; rebuild Linux runtimes
+- Linux promise provider runs writers once per drag, cleans temp folders, serves files+promises, ends once
+- File-backed streams for dragged files and promise temp files; atomic test drop helper
+- Bound the wait in the promise-provider test hook (review feedback)
+- Promised files are no longer truncated in Explorer; MOTW probe fails closed
+- Keep Mark-of-the-Web files out of the virtual-file list (security review)
+- Explorer receives real files from a promise drag (list them as virtual files)
+- Linux file-promise drags no longer hang the app (async uri-list write)
+- Windows drag-and-drop keeps files/picture/image with promises, forwards to the drop-target helper, adds a default drag image
+- MacOS file-promise drags no longer leak provider/delegate; DragImage Nil doc corrected
+- Drag images honor Picture.Scale on macOS, Windows and Linux
+- Scale the Windows drag bitmap with GDI+ (buoy-releases #485)
+- Don't spend a 50ms wait on a briefly held TLS session
+- Bound the drag image scale and size (buoy-releases #485)
+- Send close_notify without blocking on Windows
+- Windows and Linux drag images honor Picture.Scale (buoy-releases #485)
+- MacOS drag image honors Picture.Scale (buoy-releases #485)
+- Bound bui_tls_close's wait for a TLS session holder
+
+## Changes
+- Shell folder drop of file+promise delivers only the promise (red)
+- Failing Linux promise-provider no-blocking-write test (hang)
+- Failing Linux file-promise provider tests (B5, B6) and live GTK4 drag harness
+- Failing Windows drag data-object/drop-target test with headless hooks (red)
+- Move the TLS blocked-write case into its own test
+- Run the stuck-TLS-holder test on Linux arm64 and x86_64
+
+
+---
+
 # v0.76.0
 
 ## New Features
