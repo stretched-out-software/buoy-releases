@@ -1,58 +1,74 @@
 # v0.78.0
 
+Everything since 0.76.0.
+
 ## New Features
-- Packaging rebuilds the runtime libraries instead of shipping the committed ones
+- `Window.Paint` draws the window background behind its controls, and `Window.Invalidate` requests a repaint
+- `Window` raises `KeyDown` and `KeyUp` for keys no control took
+- `Window` can be a drag-and-drop target (`RegisterDropTarget`)
+- The `^` exponentiation operator now works
+
+## Behavior Changes
+- `TextInputStream.ReadLine` keeps a lone CR, including a CR at the very end of a file. Files written on Windows by earlier releases with a CR LF `Delimiter` now read back with a trailing `\r`
+- Windows: `KeyEvent.PhysicalKey` now includes the extended-key bit
+- `RunLoop.Pump` handles only the items already queued when it is called
+- `DbSetValue` throws on a `DbValue` kind mismatch instead of replacing the value
+- TLS rejects partial-label wildcard certificate names
+- `Declare Lib` prefers `-L` paths over the source directory and rejects wrong-architecture dylibs
+- Writing to a class `Const`, writing to a `Lazy` property from outside its class, and passing a read-only property `ByRef` are now compile errors
 
 ## Bug Fixes
-- Harden Windows drag-and-drop promise temp dir and enumerator (#1215 follow-up)
-- Heap corruption when sockets are constructed off the main thread
-- MessageBox: Esc pressed the first button on macOS (buoy-releases #486)
-- Sweeps delete only idle, individually old promise files (#1235 review)
-- Don't read the socket dirty list unlocked in the constructor
-- Bound path joins in the stale private-dir sweep (#1235 security review)
-- Private promise dir lifecycle + DACL trust check (#1235 review)
-- Linux promise drags: a re-entrant read waits for the running writers
-- Bound the wait of a re-entrant promise read; clear materialising on every exit
-- Windows drag-and-drop promises keep files/image, drop target helper, default drag image
-- A re-entrant read of a Linux promise drag waits for the running writers
-- Promise temp files live in a private dir and are deleted when the shell is done
-- Linux promise drags run writers once, clean temp folders, keep files with promises, end once
-- Linux file-promise drags no longer hang the app
-- Address Fable review of the Linux promise provider
-- An unconvertible real-file path degrades the drag instead of vanishing
-- Review findings (tests for skipped files, attributes/times, CopyTo, MOTW leaf, cached promise files, docs)
-- Test hook frees its wait state on timeout (review feedback)
-- MacOS file-promise drag leak (S1 not real) + DragImage Nil doc
-- Don't let Secure TCPSocket.Close() hang behind a blocked write
-- A drag with a promise plus a folder/link/downloaded file is delivered as the file list so nothing is lost
-- Promise names made only of separators become "file" (review feedback)
-- Wildcard lindex selects the first promise; recheck link/MOTW on the opened handle; malloc'd file stream
-- Sanitise promise file names; bounded test-hook wait; rebuild Linux runtimes
-- Linux promise provider runs writers once per drag, cleans temp folders, serves files+promises, ends once
-- File-backed streams for dragged files and promise temp files; atomic test drop helper
-- Bound the wait in the promise-provider test hook (review feedback)
-- Promised files are no longer truncated in Explorer; MOTW probe fails closed
-- Keep Mark-of-the-Web files out of the virtual-file list (security review)
-- Explorer receives real files from a promise drag (list them as virtual files)
-- Linux file-promise drags no longer hang the app (async uri-list write)
-- Windows drag-and-drop keeps files/picture/image with promises, forwards to the drop-target helper, adds a default drag image
-- MacOS file-promise drags no longer leak provider/delegate; DragImage Nil doc corrected
-- Drag images honor Picture.Scale on macOS, Windows and Linux
-- Scale the Windows drag bitmap with GDI+ (buoy-releases #485)
-- Don't spend a 50ms wait on a briefly held TLS session
-- Bound the drag image scale and size (buoy-releases #485)
-- Send close_notify without blocking on Windows
-- Windows and Linux drag images honor Picture.Scale (buoy-releases #485)
-- MacOS drag image honors Picture.Scale (buoy-releases #485)
-- Bound bui_tls_close's wait for a TLS session holder
 
-## Changes
-- Shell folder drop of file+promise delivers only the promise (red)
-- Failing Linux promise-provider no-blocking-write test (hang)
-- Failing Linux file-promise provider tests (B5, B6) and live GTK4 drag harness
-- Failing Windows drag data-object/drop-target test with headless hooks (red)
-- Move the TLS blocked-write case into its own test
-- Run the stuck-TLS-holder test on Linux arm64 and x86_64
+### Language and compiler
+- Memory leaks fixed for `Delegate` call results, `Optional`/`Result` String and Array payloads, class temporaries during a `Throw`, closure `If()` results and printed `Currency` values
+- Crashes and memory corruption fixed for `ByRef` array elements when the array grows or the callee throws, destructors that retain `Me`, weak references across threads, and uninitialized String enums
+- Generics: inference from `New`, module sibling type arguments, calls inside lambdas and other expressions, `With`/`SyncLock`/`Throw` bodies, and `Implements` of generic interfaces
+- Lambdas and closures: accepted as call arguments and array elements, checked against named `Closure` types, assignable to `Nil`
+- `CType` converts between any two numeric kinds; `CType`, `TryCast` and `IsA` with `Object` work for every class; `Is`, `IsNot` and `=` compare a subclass with its base
+- Array literals are typed against the expected element type
+- `Await` works on async instance extension methods
+- Name resolution: imported module `Const`s no longer replace your own, and instance properties win over same-named `Shared` ones
+- Clearer or previously missing diagnostics for enums, class hierarchies, synchronization types and handle mismatches
+
+### Runtime and standard library
+- Sockets: `Close()` no longer hangs, races or reuses recycled handles; Linux frees the port immediately; fixed heap corruption when constructing sockets off the main thread
+- UDP: fixed a Windows access violation and datagrams lost after `Close()`
+- `TextInputStream` reads UTF-16 and UTF-32 and handles NUL bytes and split multibyte characters
+- Regex `\w`, `\d`, `\s`, `\b` and POSIX classes are Unicode-aware
+- `WriteAllText` reports flush and close failures
+- `Thread.Sleep` no longer truncates long durations
+- `Locale.Current` and `Prefs` handle more values correctly on Linux
+- Serial DTR/RTS on an unopened connection throws instead of crashing
+- Zip `AddBytes` with traditional encryption no longer depends on the local time zone
+- Database records accept an `Optional Integer` auto-increment key
+
+### UI and drag-and-drop
+- Drag-and-drop file promises: fixed Linux hangs, macOS leaks, truncated files in Explorer and unsafe temporary files; other drag formats are kept alongside promises
+- Drag images honor `Picture.Scale`
+- Menus: fixed stale shortcuts, dangling pointers, and shortcuts reaching the wrong window on Windows and Linux
+- macOS: fixed crashes and leaks around closed windows, `MessageBox` Esc pressing the first button, editable `ComboBox` events and disabled toolbar buttons firing
+- Linux: closing one window no longer quits the app while others are open
+
+### Building and packaging
+- macOS: fixed missing symbols in the bundled SDK stubs, universal app bundles, relative `-o` paths and `--codesign-identity` for console programs and libraries
+- Linux: packages and SDK installs include the libraries needed for both architectures
+- Windows: fixed regex linking in Windows-hosted builds, and the compiler builds on Windows again
+
+### Editor tooling and AI
+- Rename, references, go-to-definition, hover and completion are more accurate, including inside generic and lambda bodies
+- `buoy-lsp` indexes large workspaces much faster, handles packages itself and no longer hangs on inheritance cycles
+- The formatter indents `With`, `Module`, `Catch` and `Finally` correctly
+- The MCP server stays up when `buoy-lsp` cannot start
+
+## Security
+- Package extraction rejects unsafe manifests, paths and symlinks
+- OpenSSL updated to 3.5.10
+- Updated third-party dependencies in the VS Code extension and MCP server
+
+## Known Issues
+- Children declared inside a `GroupBox` are not placed at its content inset, so they overlap the caption
+- Linux-hosted builds for Windows or macOS can empty a `Declare` library that is already in the output directory
+- `String.Format(template, args...)` in a loop overflows the stack and crashes
 
 
 ---
