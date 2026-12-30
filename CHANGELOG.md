@@ -1,3 +1,57 @@
+# v0.79.0
+
+## New Features
+- Code-sign Windows releases with Azure Artifact Signing
+
+## Bug Fixes
+- Draw and edit splitter panes in the layout editor
+- Only drop DividerPosition from splitters an edit affects
+- Keep GroupBox children inside the caption and border
+- Keep the layout editor canvas clear of the top-right buttons
+- Stop attaching Windows installers to buoy-releases
+- Verify every downloaded file before unpacking
+- Validate release inputs and verify payloads before signing
+- Bind Windows signing to a protected environment
+- Tighten the Windows signing job
+- Make declared VS Code settings take effect
+- Keep a remote attach session alive in buoy-dap
+- Keep DWARF debug info in Windows executables built with -g
+- Debugger attach, stopOnEntry, sourceMap and macOS Pause
+- Reject --auth in buoy-debugstub and find lldb-server safely
+- Put remote-machine tests in their lane and guard it
+- Unblock the Windows service_log_identity tests after a leftover upload
+- Restore the url-connection-bytes and variant unit tests
+- Harden the debug stub's backend lookup, handles and --pid
+- Keep an attached process halted for stopOnEntry
+- Put the Windows VM tests in the Windows arm64 lane by name
+- Error on an unusable debug backend override
+- Report exit when the debuggee is gone before its first stop
+- Make buoy.debugStub.path a machine-scoped setting
+- Update a test and a docs example for the Print type check
+- Restore the url-connection-bytes and variant unit test registrations
+- Lane_output_dirs_check false positive and crt_relocation staging
+- Update layout editor sample to ListBox.DoubleClick(row)
+- Check release prerequisites before package.sh starts building
+- Bound RunLoop.Pump to the items queued when it was called
+
+## Changes
+- Cache the Windows GroupBox caption height
+- Regression coverage for #349 throw-argument temporaries (no leak on main)
+- Drop dead/duplicate case, state String/Array scope honestly
+- Make #349 cases able to fail; leak test requires exit 0 and OK
+- Regression coverage for temporaries passed to a throwing call
+- Retry prlctl exec in the service log identity tests
+- Fix-a-bug treats documentation defects as High
+- Register the dropped database-record-optional-key test and lint for orphans
+- Fix-a-bug checks and updates the documentation for every fix
+- File incorrect or missing documentation as High
+- Register database-record-optional-key and lint for orphan tests
+- Require a chained read in the unread-setting guard
+- Fail when a test uses another machine without its lane suffix
+
+
+---
+
 # v0.78.0
 
 Everything since 0.76.0.
